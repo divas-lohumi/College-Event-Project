@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div>
+                        <h1>College Event Management</h1>
+                        <p>Discover and manage campus events</p>
+                    </div>
+                    <div class="header-icon">📅</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="container">
+                <button class="nav-btn active" onclick="showView('events')">All Events</button>
+                <button class="nav-btn" onclick="showView('registered')">My Registrations <span id="reg-count">(0)</span></button>
+                <button class="nav-btn" onclick="showView('add')">Add Event</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content container">
+            <!-- Events View -->
+            <div id="events-view" class="view active">
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="🔍 Search events..." oninput="filterEvents()">
+                    <select id="category-filter" onchange="filterEvents()">
+                        <option value="all">All Categories</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Workshop">Workshop</option>
+                    </select>
+                </div>
+                <div id="events-grid" class="events-grid"></div>
+            </div>
+
+            <!-- Registered Events View -->
+            <div id="registered-view" class="view">
+                <h2>My Registrations</h2>
+                <div id="registered-list"></div>
+            </div>
+
+            <!-- Add Event View -->
+            <div id="add-view" class="view">
+                <div class="add-event-form">
+                    <h2>Create New Event</h2>
+                    <form id="event-form" onsubmit="addEvent(event)">
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" id="event-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="event-category">
+                                <option value="Technical">Technical</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Workshop">Workshop</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="event-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Time</label>
+                                <input type="time" id="event-time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Venue</label>
+                            <input type="text" id="event-venue" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacity</label>
+                            <input type="number" id="event-capacity" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Organizer</label>
+                            <input type="text" id="event-organizer" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="event-description" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">➕ Create Event</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
